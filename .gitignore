@@ -8,3 +8,4 @@ adapters_trial/
 data/
 mistakes.json
 play.py
+shop.db

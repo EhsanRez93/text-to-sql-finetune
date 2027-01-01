@@ -14,6 +14,27 @@ I fine-tuned Llama 3.2 3B on my MacBook Air to turn questions into SQL. To check
 
 Training fixed 62 questions and broke 13. Both models got 130 wrong.
 
+## Try it: ask your database
+
+![The app answering a question](app.png)
+
+You ask a question, the fine-tuned model writes the SQL, and the app shows the SQL and the answer.
+
+- **Private:** the model and the data stay on your computer.
+- **Safe:** the database is opened as read only, so a bad query cannot delete or change anything.
+- **Checkable:** the SQL is always shown, because the model can be wrong.
+
+I also tested it with 12 questions about a small sample shop (`shop_exam.py`):
+
+- At first, the model guessed customer numbers it had not seen. A short hint in the prompt stopped this.
+- It now gets 9 of 12 right. It still fails on "never ordered" questions, so the app warns when a result is empty.
+
+With the model running (see "Run it" below):
+
+```bash
+python shop.py
+MODEL_URL=http://localhost:8080/v1 streamlit run app.py
+```
 ## How it works
 
 1. `make_exam.py` picks 100 test questions that can be checked by running them in SQLite.
@@ -27,10 +48,6 @@ Training fixed 62 questions and broke 13. Both models got 130 wrong.
 - **Change one thing at a time.** My first baseline ran in Ollama and my trained model in MLX, so I tested the original in MLX too.
 - **100 questions are not enough.** The original model got 52% on 100 questions and 61.6% on 500.
 - **Exact matching is too strict.** Some correct answers only had different columns, so I added the fair score.
-I also tested it with 12 questions about a small sample shop (`shop_exam.py`):
-
-- At first, the model guessed customer numbers it had not seen. A short hint in the prompt stopped this.
-- It now gets 9 of 12 right. It still fails on "never ordered" questions, so the app warns when a result is empty.
 
 ## Known limits
 

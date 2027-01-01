@@ -1,3 +1,4 @@
 datasets==5.2.0
 openai==3.77.0
 mlx-lm==0.32.2
+streamlit
