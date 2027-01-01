@@ -1,0 +1,502 @@
+[
+  {
+    "question": "How many local businesses benefited from sustainable tourism initiatives in 2021?",
+    "context": "CREATE TABLE sustainable_tourism (business_id INT, year INT, benefited BOOLEAN); INSERT INTO sustainable_tourism (business_id, year, benefited) VALUES (1, 2021, TRUE), (2, 2021, TRUE), (3, 2021, FALSE);",
+    "sql": "SELECT COUNT(*) FROM sustainable_tourism WHERE year = 2021 AND benefited = TRUE;"
+  },
+  {
+    "question": "Calculate the total production from wells in the North Sea",
+    "context": "CREATE TABLE wells (id INT, well_name VARCHAR(100), location VARCHAR(50), status VARCHAR(20), production FLOAT); INSERT INTO wells VALUES (1, 'Well A', 'North Sea', 'Producing', 1000.5); INSERT INTO wells VALUES (2, 'Well B', 'Gulf of Mexico', 'Abandoned', 1200.3); INSERT INTO wells VALUES (3, 'Well C', 'Gulf of Mexico', 'Producing', 1500.2); INSERT INTO wells VALUES (4, 'Well D', 'North Sea', 'Producing', 2000.7); INSERT INTO wells VALUES (5, 'Well E', 'North Sea', 'Idle', 0);",
+    "sql": "SELECT SUM(production) FROM wells WHERE location = 'North Sea';"
+  },
+  {
+    "question": "How many bicycle-sharing systems are available in the 'transportation_systems' table?",
+    "context": "CREATE TABLE transportation_systems (id INT PRIMARY KEY, system_name VARCHAR(50), system_type VARCHAR(50), location VARCHAR(50)); INSERT INTO transportation_systems (id, system_name, system_type, location) VALUES (1, 'NYC Citi Bike', 'Bicycle-Sharing', 'New York'); INSERT INTO transportation_systems (id, system_name, system_type, location) VALUES (2, 'London Santander Cycles', 'Bicycle-Sharing', 'London');",
+    "sql": "SELECT COUNT(*) FROM transportation_systems WHERE system_type = 'Bicycle-Sharing';"
+  },
+  {
+    "question": "What is the maximum power usage for industrial buildings in California?",
+    "context": "CREATE TABLE power_usage (id INT PRIMARY KEY, building_type VARCHAR(255), usage FLOAT, location VARCHAR(255)); INSERT INTO power_usage (id, building_type, usage, location) VALUES (1, 'Residential', 500.0, 'California'); INSERT INTO power_usage (id, building_type, usage, location) VALUES (2, 'Commercial', 1000.0, 'Texas'); INSERT INTO power_usage (id, building_type, usage, location) VALUES (3, 'Industrial', 2000.0, 'California');",
+    "sql": "SELECT building_type, MAX(usage) FROM power_usage WHERE building_type = 'Industrial' AND location = 'California';"
+  },
+  {
+    "question": "What is the total number of species observed in each location, ordered by the number of species in descending order?",
+    "context": "CREATE TABLE Animals (Id INT, Species VARCHAR(20), Count INT, Location VARCHAR(20), Last_Observed DATE); INSERT INTO Animals (Id, Species, Count, Location, Last_Observed) VALUES (1, 'Walrus', 15, 'Arctic', '2021-02-01'), (2, 'Polar_Bear', 10, 'Arctic', '2021-02-01'), (3, 'Fox', 20, 'Arctic', '2021-02-01');",
+    "sql": "SELECT Location, COUNT(DISTINCT Species) as Total_Species FROM Animals GROUP BY Location ORDER BY Total_Species DESC;"
+  },
+  {
+    "question": "Find the excavation site with the highest total artifact weight for each country, along with the country and total weight.",
+    "context": "CREATE TABLE ExcavationSites (SiteID INT, SiteName VARCHAR(50), Country VARCHAR(50), Year INT, ArtifactWeight FLOAT, ArtifactType VARCHAR(50)); INSERT INTO ExcavationSites (SiteID, SiteName, Country, Year, ArtifactWeight, ArtifactType) VALUES (1, 'SiteA', 'USA', 2020, 23.5, 'Pottery'), (2, 'SiteB', 'Mexico', 2020, 14.2, 'Stone Tool'), (3, 'SiteC', 'USA', 2019, 34.8, 'Bone Tool'), (4, 'SiteD', 'Canada', 2019, 45.6, 'Ceramic Figurine'), (5, 'SiteE', 'Canada', 2019, 56.7, 'Metal Artifact');",
+    "sql": "SELECT SiteName, Country, SUM(ArtifactWeight) AS TotalWeight FROM ExcavationSites GROUP BY SiteName, Country HAVING COUNT(DISTINCT Year) = (SELECT COUNT(DISTINCT Year) FROM ExcavationSites GROUP BY Year);"
+  },
+  {
+    "question": "Who are the top 3 contributors to heritage site preservation efforts in Africa?",
+    "context": "CREATE TABLE contributors (id INT, name TEXT, country TEXT, amount_donated FLOAT); INSERT INTO contributors (id, name, country, amount_donated) VALUES (1, 'John Smith', 'USA', 5000.00), (2, 'Jane Doe', 'Canada', 4000.00), (3, 'Amina Mohamed', 'Kenya', 8000.00);",
+    "sql": "SELECT name FROM contributors ORDER BY amount_donated DESC LIMIT 3;"
+  },
+  {
+    "question": "What is the average transaction amount for retail customers in New York?",
+    "context": "CREATE TABLE retail_customers (customer_id INT, name VARCHAR(50), state VARCHAR(20), transaction_amount DECIMAL(10,2)); INSERT INTO retail_customers (customer_id, name, state, transaction_amount) VALUES (1, 'John Doe', 'NY', 120.50), (2, 'Jane Smith', 'NY', 75.30);",
+    "sql": "SELECT AVG(transaction_amount) FROM retail_customers WHERE state = 'NY';"
+  },
+  {
+    "question": "What is the ratio of electric cars to electric bikes in Seoul?",
+    "context": "CREATE TABLE electric_vehicles (vehicle_id INT, type VARCHAR(20), city VARCHAR(20)); INSERT INTO electric_vehicles (vehicle_id, type, city) VALUES (1, 'Car', 'Seoul'), (2, 'Car', 'Seoul'), (3, 'Bike', 'Seoul'), (4, 'Bike', 'Seoul');",
+    "sql": "SELECT city, COUNT(*) FILTER (WHERE type = 'Car') * 1.0 / COUNT(*) FILTER (WHERE type = 'Bike') AS car_to_bike_ratio FROM electric_vehicles WHERE city = 'Seoul' GROUP BY city;"
+  },
+  {
+    "question": "What is the name and location of the top 3 most donated heritage sites?",
+    "context": "CREATE TABLE HeritageSites (SiteID int, Name varchar(100), Location varchar(100), TotalDonations decimal(10,2)); INSERT INTO HeritageSites (SiteID, Name, Location, TotalDonations) VALUES (1, 'Machu Picchu', 'Peru', 500000.00), (2, 'Great Wall', 'China', 700000.00), (3, 'Petra', 'Jordan', 600000.00);",
+    "sql": "SELECT Name, Location FROM (SELECT Name, Location, ROW_NUMBER() OVER (ORDER BY TotalDonations DESC) as rn FROM HeritageSites) t WHERE rn <= 3;"
+  },
+  {
+    "question": "What is the average mass of spacecraft manufactured by 'Galactic Instruments'?",
+    "context": "CREATE TABLE Spacecraft_Manufacturing (Manufacturer VARCHAR(255), Spacecraft_Name VARCHAR(255), Mass FLOAT); INSERT INTO Spacecraft_Manufacturing (Manufacturer, Spacecraft_Name, Mass) VALUES ('Galactic Instruments', 'Starlight Explorer', 2000.5), ('Galactic Instruments', 'Nebula Chaser', 2500.3);",
+    "sql": "SELECT AVG(Mass) FROM Spacecraft_Manufacturing WHERE Manufacturer = 'Galactic Instruments';"
+  },
+  {
+    "question": "What is the total investment in the 'Green Energy' sector?",
+    "context": "CREATE TABLE sector_investments (sector VARCHAR(20), investment_amount FLOAT); INSERT INTO sector_investments (sector, investment_amount) VALUES ('Healthcare', 300000), ('Finance', 500000), ('Green Energy', 700000), ('Affordable Housing', 400000);",
+    "sql": "SELECT SUM(investment_amount) FROM sector_investments WHERE sector = 'Green Energy';"
+  },
+  {
+    "question": "What is the maximum playtime in minutes for players who have achieved a rank of Platinum or higher in the game \"Cosmic Racers\"?",
+    "context": "CREATE TABLE CosmicRacersPlayers (PlayerID INT, PlayerName VARCHAR(50), PlaytimeMinutes INT, Rank VARCHAR(10)); INSERT INTO CosmicRacersPlayers VALUES (1, 'DavidLee', 750, 'Platinum'), (2, 'MichelleHernandez', 600, 'Gold'), (3, 'KevinWang', 900, 'Platinum'), (4, 'GraceChoi', 850, 'Diamond');",
+    "sql": "SELECT MAX(PlaytimeMinutes) FROM CosmicRacersPlayers WHERE Rank IN ('Platinum', 'Diamond');"
+  },
+  {
+    "question": "What is the percentage of sales by designer?",
+    "context": "CREATE TABLE ClothingSales (ItemID INT, ItemName TEXT, Designer TEXT, Quantity INT); INSERT INTO ClothingSales (ItemID, ItemName, Designer, Quantity) VALUES (1, 'Top', 'DesignerA', 250), (2, 'Pants', 'DesignerB', 300), (3, 'Dress', 'DesignerC', 150);",
+    "sql": "SELECT Designer, 100.0 * SUM(Quantity) / (SELECT SUM(Quantity) FROM ClothingSales) as PercentageOfSales FROM ClothingSales GROUP BY Designer;"
+  },
+  {
+    "question": "Provide the number of tourists visiting Canada, grouped by continent.",
+    "context": "CREATE TABLE tourism_stats (visitor_country VARCHAR(255), continent VARCHAR(255)); INSERT INTO tourism_stats (visitor_country, continent) VALUES ('Canada', 'North America');",
+    "sql": "SELECT continent, COUNT(*) FROM tourism_stats GROUP BY continent;"
+  },
+  {
+    "question": "Identify the top 3 rural counties with the highest percentage of residents who have been vaccinated against influenza.",
+    "context": "CREATE TABLE county (name VARCHAR(50), population INT, flu_vaccinations INT); INSERT INTO county (name, population, flu_vaccinations) VALUES ('Woodland', 5000, 3000); INSERT INTO county (name, population, flu_vaccinations) VALUES ('Prairie', 6000, 4500); INSERT INTO county (name, population, flu_vaccinations) VALUES ('Mountain', 7000, 5500); INSERT INTO county (name, population, flu_vaccinations) VALUES ('Seaside', 8000, 6500);",
+    "sql": "SELECT name, (flu_vaccinations * 100.0 / population) AS percentage FROM county ORDER BY percentage DESC LIMIT 3;"
+  },
+  {
+    "question": "What are the names and locations of marine research stations in the Atlantic Ocean?",
+    "context": "CREATE TABLE Research_Station (station_name VARCHAR(50), latitude NUMERIC(8,2), longitude NUMERIC(8,2), ocean_name VARCHAR(50)); INSERT INTO Research_Station (station_name, latitude, longitude, ocean_name) VALUES ('Station A', 40.7128, -74.0060, 'Atlantic'), ('Station B', 34.0522, -118.2437, 'Indian');",
+    "sql": "SELECT Research_Station.station_name, latitude, longitude FROM Research_Station WHERE ocean_name = 'Atlantic';"
+  },
+  {
+    "question": "What is the total number of research grants awarded by department?",
+    "context": "CREATE TABLE department (dept_name TEXT); INSERT INTO department (dept_name) VALUES ('Engineering'), ('Business'), ('Liberal Arts'); CREATE TABLE research_grants (grant_id INTEGER, dept_name TEXT, grant_amount INTEGER); INSERT INTO research_grants (grant_id, dept_name, grant_amount) VALUES (1, 'Engineering', 50000), (2, 'Business', 75000), (3, 'Liberal Arts', 30000);",
+    "sql": "SELECT dept_name, SUM(grant_amount) FROM research_grants GROUP BY dept_name;"
+  },
+  {
+    "question": "What is the average policy duration for policyholders in the West region with a risk score between 600 and 800?",
+    "context": "CREATE TABLE Policyholders (PolicyID INT, RiskScore INT, Region VARCHAR(10), PolicyDuration INT); INSERT INTO Policyholders VALUES (1, 700, 'West', 36); INSERT INTO Policyholders VALUES (2, 400, 'East', 24);",
+    "sql": "SELECT AVG(p.PolicyDuration) as AvgPolicyDuration FROM Policyholders p WHERE p.Region = 'West' AND p.RiskScore BETWEEN 600 AND 800;"
+  },
+  {
+    "question": "List all social impact investments in the Healthcare sector with ESG scores above 80, ordered by investment date and ESGScore, including only investments made by investors from the United Kingdom.",
+    "context": "CREATE TABLE SocialImpactInvestments (InvestmentID INT, InvestmentDate DATE, Sector VARCHAR(20), ESGScore INT, InvestorCountry VARCHAR(20)); INSERT INTO SocialImpactInvestments VALUES (1, '2021-01-01', 'Healthcare', 85, 'UK'), (2, '2021-02-01', 'Healthcare', 75, 'Germany'), (3, '2021-03-01', 'Healthcare', 82, 'UK');",
+    "sql": "SELECT * FROM SocialImpactInvestments WHERE Sector = 'Healthcare' AND ESGScore > 80 AND InvestorCountry = 'UK' ORDER BY InvestmentDate, ESGScore DESC;"
+  },
+  {
+    "question": "How many employees in 'Accessibility Services' have a master's degree or higher?",
+    "context": "CREATE TABLE EmployeeEducation (ID INT, Department TEXT, Degree TEXT); INSERT INTO EmployeeEducation (ID, Department, Degree) VALUES (1, 'Accessibility Services', 'Master''s'), (2, 'IT', 'Bachelor''s'), (3, 'Accessibility Services', 'Doctorate');",
+    "sql": "SELECT COUNT(*) FROM EmployeeEducation WHERE Department = 'Accessibility Services' AND Degree IN ('Master''s', 'Doctorate');"
+  },
+  {
+    "question": "What is the maximum number of court cases resolved through restorative justice in Australia?",
+    "context": "CREATE TABLE cases (case_id INT, case_type VARCHAR(20), resolution_date DATE, country VARCHAR(20)); INSERT INTO cases (case_id, case_type, resolution_date, country) VALUES (1, 'Restorative Justice', '2021-01-01', 'Australia'); INSERT INTO cases (case_id, case_type, resolution_date, country) VALUES (2, 'Traditional', '2020-01-01', 'Australia');",
+    "sql": "SELECT case_type, MAX(case_id) FROM cases WHERE country = 'Australia' AND case_type = 'Restorative Justice';"
+  },
+  {
+    "question": "What is the average age of male members who do weightlifting?",
+    "context": "CREATE TABLE Members (MemberID INT, Age INT, Gender VARCHAR(10), WorkoutType VARCHAR(20)); INSERT INTO Members (MemberID, Age, Gender, WorkoutType) VALUES (1, 30, 'Male', 'Weightlifting'), (2, 25, 'Female', 'Yoga'), (3, 45, 'Male', 'Weightlifting'), (4, 35, 'Male', 'Running');",
+    "sql": "SELECT AVG(Age) FROM Members WHERE Gender = 'Male' AND WorkoutType = 'Weightlifting';"
+  },
+  {
+    "question": "List the top 3 countries with the highest number of satellites launched",
+    "context": "CREATE TABLE Satellites (SatelliteID INT, Name VARCHAR(50), LaunchDate DATE, Manufacturer VARCHAR(50), Country VARCHAR(50), Weight DECIMAL(10,2)); INSERT INTO Satellites (SatelliteID, Name, LaunchDate, Manufacturer, Country, Weight) VALUES (1, 'Kompsat-5', '2013-08-10', 'KARI', 'South Korea', 1250.00), (2, 'GSAT-7', '2013-09-30', 'ISRO', 'India', 2650.00), (3, 'Haiyang-2B', '2011-11-15', 'CNSA', 'China', 1100.00);",
+    "sql": "SELECT Country, COUNT(*) as SatelliteCount, RANK() OVER(ORDER BY COUNT(*) DESC) as Rank FROM Satellites GROUP BY Country HAVING COUNT(*) > 0 ORDER BY Rank;"
+  },
+  {
+    "question": "How many customers were impacted by droughts in 2019 and 2020?",
+    "context": "CREATE TABLE drought_impact (customer_id INT, year INT, impact_level TEXT); INSERT INTO drought_impact (customer_id, year, impact_level) VALUES (1, 2019, 'severe'), (1, 2020, 'moderate'), (2, 2019, 'none'), (3, 2020, 'severe'), (3, 2019, 'moderate');",
+    "sql": "SELECT COUNT(DISTINCT customer_id) as num_impacted_customers FROM drought_impact WHERE year IN (2019, 2020) AND impact_level <> 'none';"
+  },
+  {
+    "question": "How many unique volunteers worked on projects in each cause area?",
+    "context": "CREATE TABLE volunteers (id INT, name VARCHAR(30), cause_area VARCHAR(20)); INSERT INTO volunteers (id, name, cause_area) VALUES (1, 'Bob', 'children'), (2, 'Alice', 'children'), (3, 'Charlie', 'health');",
+    "sql": "SELECT cause_area, COUNT(DISTINCT name) FROM volunteers GROUP BY cause_area;"
+  },
+  {
+    "question": "What is the total number of oil rigs in the North Sea that were installed after 2010?",
+    "context": "CREATE TABLE oil_rigs (id INT, location VARCHAR(20), installation_date DATE);",
+    "sql": "SELECT COUNT(*) FROM oil_rigs WHERE location LIKE 'North Sea%' AND installation_date > '2010-01-01';"
+  },
+  {
+    "question": "What are the top 3 countries with the highest number of heritage sites?",
+    "context": "CREATE TABLE Countries (id INT, name TEXT); INSERT INTO Countries (id, name) VALUES (1, 'Italy'); CREATE TABLE CountryHeritages (id INT, country_id INT, heritage_site TEXT); INSERT INTO CountryHeritages (id, country_id, heritage_site) VALUES (1, 1, 'Colosseum');",
+    "sql": "SELECT C.name, COUNT(*) FROM Countries C INNER JOIN CountryHeritages CH ON C.id = CH.country_id GROUP BY C.name ORDER BY COUNT(*) DESC LIMIT 3;"
+  },
+  {
+    "question": "What is the total funding received by startups in the innovation sector?",
+    "context": "CREATE TABLE startups(id INT, name TEXT, sector TEXT, funding FLOAT); INSERT INTO startups VALUES (1, 'Acme Inc', 'Technology', 2000000); INSERT INTO startups VALUES (2, 'Beta Corp', 'Retail', 3000000); INSERT INTO startups VALUES (3, 'Gamma Start', 'Innovation', 5000000);",
+    "sql": "SELECT SUM(funding) FROM startups WHERE sector = 'Innovation';"
+  },
+  {
+    "question": "Which programs received donations in the 'ProgramDonations' table?",
+    "context": "CREATE TABLE Programs (ProgramID int, ProgramName varchar(50)); CREATE TABLE Donations (DonationID int, Donation decimal(10,2)); CREATE TABLE ProgramDonations (ProgramID int, DonationID int, ProgramName varchar(50), Donation decimal(10,2)); INSERT INTO Programs (ProgramID, ProgramName) VALUES (1, 'Education'), (2, 'Health'), (3, 'Environment'); INSERT INTO Donations (DonationID, Donation) VALUES (1, 1000.00), (2, 1500.00), (3, 750.00); INSERT INTO ProgramDonations (ProgramID, DonationID, ProgramName, Donation) VALUES (1, 1, 'Education', 1000.00), (2, 2, 'Health', 1500.00), (3, 3, 'Environment', 750.00);",
+    "sql": "SELECT DISTINCT ProgramName FROM ProgramDonations;"
+  },
+  {
+    "question": "What are the names of satellites launched by Indian organizations after 2010?",
+    "context": "CREATE TABLE Satellites (SatelliteID INT, Name VARCHAR(50), LaunchDate DATE, CountryOfOrigin VARCHAR(50), Manufacturer VARCHAR(50)); INSERT INTO Satellites (SatelliteID, Name, LaunchDate, CountryOfOrigin, Manufacturer) VALUES (3, 'GSAT-12', '2011-07-15', 'India', 'ISRO');",
+    "sql": "SELECT Name FROM Satellites WHERE CountryOfOrigin = 'India' AND LaunchDate > '2010-01-01';"
+  },
+  {
+    "question": "What is the total amount of funds allocated for each type of disaster?",
+    "context": "CREATE TABLE DisasterFunds (DisasterType VARCHAR(20), FundID INT, AllocatedAmount DECIMAL(10,2)); INSERT INTO DisasterFunds (DisasterType, FundID, AllocatedAmount) VALUES ('Earthquake', 1, 5000.00), ('Flood', 2, 7500.00), ('Hurricane', 3, 10000.00), ('Tornado', 4, 12500.00), ('Volcano', 5, 15000.00);",
+    "sql": "SELECT DisasterType, SUM(AllocatedAmount) as TotalFunds FROM DisasterFunds GROUP BY DisasterType;"
+  },
+  {
+    "question": "What is the total number of volunteers for each country, for countries with more than 500 total volunteer hours?",
+    "context": "CREATE TABLE organizations (id INT, name TEXT, country TEXT, total_volunteer_hours INT); INSERT INTO organizations (id, name, country, total_volunteer_hours) VALUES (1, 'Org A', 'USA', 1200), (2, 'Org B', 'Canada', 800), (3, 'Org C', 'Mexico', 1500);",
+    "sql": "SELECT country, SUM(total_volunteer_hours) as total_hours FROM organizations GROUP BY country HAVING SUM(total_volunteer_hours) > 500;"
+  },
+  {
+    "question": "How many artworks were created by artists from France?",
+    "context": "CREATE TABLE Artists(id INT, name VARCHAR(255), birthplace VARCHAR(255)); INSERT INTO Artists(id, name, birthplace) VALUES (1, 'Claude Monet', 'Paris, France'); INSERT INTO Artists(id, name, birthplace) VALUES (2, 'Henri Matisse', 'Le Cateau-Cambr\u00e9sis, France'); INSERT INTO Artists(id, name, birthplace) VALUES (3, 'Pablo Picasso', 'M\u00e1laga, Spain');",
+    "sql": "SELECT COUNT(*) FROM Artists WHERE Artists.birthplace LIKE '%France%';"
+  },
+  {
+    "question": "What is the highest altitude of all satellites in Low Earth Orbit (LEO)?",
+    "context": "CREATE TABLE leo_satellites (id INT, name VARCHAR(50), type VARCHAR(50), altitude INT); INSERT INTO leo_satellites (id, name, type, altitude) VALUES (1, 'Sat1', 'Communication', 500), (2, 'Sat2', 'Navigation', 600), (3, 'Sat3', 'Observation', 550);",
+    "sql": "SELECT MAX(altitude) FROM leo_satellites;"
+  },
+  {
+    "question": "What is the number of patients in India who received group therapy?",
+    "context": "CREATE TABLE patients (id INT, country VARCHAR(20)); INSERT INTO patients (id, country) VALUES (1, 'India'), (2, 'USA'); CREATE TABLE treatments (id INT, patient_id INT, treatment VARCHAR(20)); INSERT INTO treatments (id, patient_id, treatment) VALUES (1, 1, 'Group Therapy'), (2, 2, 'Individual Therapy');",
+    "sql": "SELECT COUNT(*) FROM patients INNER JOIN treatments ON patients.id = treatments.patient_id WHERE treatments.treatment = 'Group Therapy' AND patients.country = 'India';"
+  },
+  {
+    "question": "Count the number of suppliers from the United States.",
+    "context": "CREATE TABLE suppliers (id INT PRIMARY KEY, name VARCHAR(255), location VARCHAR(255), sustainable BOOLEAN); INSERT INTO suppliers (id, name, location, sustainable) VALUES (1, 'Eco Friendly', 'California', true);",
+    "sql": "SELECT COUNT(*) FROM suppliers WHERE location = 'California';"
+  },
+  {
+    "question": "What is the average revenue for menu items in the 'Desserts' category?",
+    "context": "CREATE TABLE menu_items (id INT, name VARCHAR(255), category VARCHAR(255), revenue INT); INSERT INTO menu_items (id, name, category, revenue) VALUES (1, 'Chocolate Cake', 'Desserts', 300), (2, 'Cheesecake', 'Desserts', 400), (3, 'Ice Cream Sundae', 'Desserts', 250);",
+    "sql": "SELECT AVG(revenue) as avg_revenue FROM menu_items WHERE category = 'Desserts';"
+  },
+  {
+    "question": "What is the minimum and maximum age of policyholders who have a policy with a premium between $1500 and $5000?",
+    "context": "CREATE TABLE Policyholders (PolicyholderID INT, Age INT, Premium DECIMAL(10, 2)); INSERT INTO Policyholders (PolicyholderID, Age, Premium) VALUES (1, 35, 5000), (2, 45, 1500), (3, 50, 3000), (4, 25, 2000);",
+    "sql": "SELECT MIN(Age), MAX(Age) FROM Policyholders WHERE Premium BETWEEN 1500 AND 5000;"
+  },
+  {
+    "question": "How many professional development courses were completed by teachers in the \"Westside\" school in 2019?",
+    "context": "CREATE TABLE teachers (teacher_id INT, school VARCHAR(20), courses_completed INT, year INT); INSERT INTO teachers (teacher_id, school, courses_completed, year) VALUES (1, 'Westside', 12, 2019), (2, 'Westside', 14, 2019), (3, 'Westside', 9, 2019);",
+    "sql": "SELECT SUM(courses_completed) FROM teachers WHERE school = 'Westside' AND year = 2019;"
+  },
+  {
+    "question": "What is the most popular genre among users?",
+    "context": "CREATE TABLE users (id INT, name VARCHAR(50), favorite_genre VARCHAR(50)); INSERT INTO users (id, name, favorite_genre) VALUES (1, 'Alice', 'Pop'), (2, 'Bob', 'Rock'), (3, 'Charlie', 'Rock'), (4, 'David', 'Jazz'), (5, 'Eve', 'Pop');",
+    "sql": "SELECT favorite_genre, COUNT(*) as genre_count FROM users GROUP BY favorite_genre ORDER BY genre_count DESC LIMIT 1;"
+  },
+  {
+    "question": "Which country had the highest production of Lanthanum in 2019?",
+    "context": "CREATE TABLE production (country VARCHAR(255), element VARCHAR(255), quantity INT, year INT); INSERT INTO production (country, element, quantity, year) VALUES ('China', 'Lanthanum', 180000, 2019), ('Malaysia', 'Lanthanum', 20000, 2019), ('India', 'Lanthanum', 15000, 2019);",
+    "sql": "SELECT country, MAX(quantity) as max_production FROM production WHERE element = 'Lanthanum' AND year = 2019;"
+  },
+  {
+    "question": "List all renewable energy infrastructure projects in the African region and their respective costs.",
+    "context": "CREATE TABLE renewable_energy_infrastructure (project_id INT, project_name VARCHAR(50), region VARCHAR(20), cost DECIMAL(10,2)); INSERT INTO renewable_energy_infrastructure (project_id, project_name, region, cost) VALUES (1, 'Hydroelectric Dam', 'Africa', 30000000.00), (2, 'Biomass Plant', 'Europe', 25000000.00), (3, 'Wind Farm', 'Asia', 18000000.00);",
+    "sql": "SELECT project_name, cost FROM renewable_energy_infrastructure WHERE region = 'Africa';"
+  },
+  {
+    "question": "What is the total production (production) of seafood (product) with organic certification (is_organic) for each country (country) in the 'seafood_production_v3' table, where the total production exceeds 20000 tons?",
+    "context": "CREATE TABLE seafood_production_v3 (id INT, country VARCHAR(255), product VARCHAR(255), production FLOAT, is_organic BOOLEAN); INSERT INTO seafood_production_v3 (id, country, product, production, is_organic) VALUES (1, 'Norway', 'Salmon', 25000.0, TRUE), (2, 'Norway', 'Cod', 15000.0, FALSE), (3, 'Chile', 'Tuna', 18000.0, TRUE), (4, 'Chile', 'Hake', 12000.0, FALSE), (5, 'Canada', 'Lobster', 22000.0, TRUE);",
+    "sql": "SELECT country, SUM(production) FROM seafood_production_v3 WHERE is_organic = TRUE GROUP BY country HAVING SUM(production) > 20000;"
+  },
+  {
+    "question": "Calculate the total funding received by biotech startups founded in 2018.",
+    "context": "CREATE TABLE startups (name TEXT, year INTEGER, funding FLOAT); INSERT INTO startups (name, year, funding) VALUES ('StartupA', 2017, 5000000), ('StartupB', 2018, 7000000), ('StartupC', 2018, 6000000);",
+    "sql": "SELECT SUM(funding) FROM startups WHERE year = 2018;"
+  },
+  {
+    "question": "What is the previous project's end date for each project, ordered by start date?",
+    "context": "CREATE TABLE projects_ext (id INT, project_name VARCHAR(50), location VARCHAR(50), start_date DATE, end_date DATE, budget DECIMAL(10,2)); INSERT INTO projects_ext (id, project_name, location, start_date, end_date, budget) VALUES (1, 'Rebuilding School', 'Haiti', '2022-05-01', '2023-04-30', 150000.00), (2, 'Water Supply', 'Pakistan', '2022-07-01', '2024-06-30', 200000.00);",
+    "sql": "SELECT project_name, start_date, LAG(end_date) OVER (ORDER BY start_date) AS prev_end_date FROM projects_ext ORDER BY start_date;"
+  },
+  {
+    "question": "What is the total number of community health workers in New York and California?",
+    "context": "CREATE TABLE community_health_workers (id INT, name TEXT, state TEXT); INSERT INTO community_health_workers (id, name, state) VALUES (1, 'John Doe', 'California'); INSERT INTO community_health_workers (id, name, state) VALUES (2, 'Jane Smith', 'California'); INSERT INTO community_health_workers (id, name, state) VALUES (3, 'Maria Garcia', 'New York'); INSERT INTO community_health_workers (id, name, state) VALUES (4, 'David Kim', 'California');",
+    "sql": "SELECT COUNT(*) FROM community_health_workers WHERE state IN ('New York', 'California');"
+  },
+  {
+    "question": "What is the maximum number of space missions by astronauts from Japan?",
+    "context": "CREATE TABLE Astronauts (AstronautId INT, Name VARCHAR(50), Age INT, Nationality VARCHAR(50), SpaceMissions INT); INSERT INTO Astronauts (AstronautId, Name, Age, Nationality, SpaceMissions) VALUES (5, 'Soichi Noguchi', 55, 'Japan', 6);",
+    "sql": "SELECT Nationality, MAX(SpaceMissions) FROM Astronauts WHERE Nationality = 'Japan';"
+  },
+  {
+    "question": "What is the average donation amount in 'Asia' region?",
+    "context": "CREATE TABLE donations (id INT, donor_id INT, donation_amount DECIMAL(10,2), region VARCHAR(50)); INSERT INTO donations (id, donor_id, donation_amount, region) VALUES (1, 1, 100.00, 'Asia'); INSERT INTO donations (id, donor_id, donation_amount, region) VALUES (2, 2, 200.00, 'Africa'); INSERT INTO donations (id, donor_id, donation_amount, region) VALUES (3, 3, 300.00, 'Europe');",
+    "sql": "SELECT AVG(donation_amount) FROM donations WHERE region = 'Asia';"
+  },
+  {
+    "question": "What is the success rate of cases handled by attorneys who have passed the bar exam in the state where they practice?",
+    "context": "CREATE TABLE Cases (CaseID int, AttorneyID int, Outcome text); INSERT INTO Cases (CaseID, AttorneyID, Outcome) VALUES (1, 1, 'won'); CREATE TABLE Attorneys (AttorneyID int, State text, BarPassed text); INSERT INTO Attorneys (AttorneyID, State, BarPassed) VALUES (1, 'California', 'yes');",
+    "sql": "SELECT AVG(CASE WHEN Outcome = 'won' THEN 1.0 ELSE 0.0 END) as SuccessRate FROM Cases C INNER JOIN Attorneys A ON C.AttorneyID = A.AttorneyID WHERE A.BarPassed = 'yes';"
+  },
+  {
+    "question": "What is the production cost of each chemical product, grouped by the manufacturer?",
+    "context": "CREATE TABLE ChemicalProducts (ProductID INT, ProductName TEXT, Manufacturer TEXT, ProductionCost DECIMAL(5,2)); INSERT INTO ChemicalProducts (ProductID, ProductName, Manufacturer, ProductionCost) VALUES (1, 'Product A', 'Manufacturer X', 50.5), (2, 'Product B', 'Manufacturer Y', 75.3), (3, 'Product C', 'Manufacturer X', 25.5), (4, 'Product D', 'Manufacturer Z', 150.3);",
+    "sql": "SELECT Manufacturer, SUM(ProductionCost) AS TotalProductionCost FROM ChemicalProducts GROUP BY Manufacturer;"
+  },
+  {
+    "question": "How many total visitors attended the community events?",
+    "context": "CREATE TABLE community_events (id INT, event_name VARCHAR(50), location VARCHAR(50), attendance INT);  CREATE TABLE events_attended (id INT, event_id INT, attendee_id INT, date DATE); INSERT INTO community_events (id, event_name, location, attendance) VALUES (1, 'Art in the Park', 'City Park', 300), (2, 'Museum Night', 'Museum', 800), (3, 'Kids Workshop', 'Museum', 400);  INSERT INTO events_attended (id, event_id, attendee_id, date) VALUES (1, 1, 1, '2021-06-05'), (2, 1, 2, '2021-06-05'), (3, 2, 3, '2021-06-05'), (4, 2, 4, '2021-06-05'), (5, 3, 5, '2021-06-06');",
+    "sql": "SELECT SUM(community_events.attendance) FROM community_events JOIN events_attended ON community_events.id = events_attended.event_id;"
+  },
+  {
+    "question": "Find the total volume of timber sold in 2021",
+    "context": "CREATE TABLE forests (id INT, name VARCHAR(50), hectares DECIMAL(5,2), year_planted INT, PRIMARY KEY (id)); INSERT INTO forests (id, name, hectares, year_planted) VALUES (1, 'Forest A', 123.45, 1990), (2, 'Forest B', 654.32, 1985); CREATE TABLE timber_sales (id INT, forest_id INT, year INT, volume DECIMAL(10,2), PRIMARY KEY (id)); INSERT INTO timber_sales (id, forest_id, year, volume) VALUES (1, 1, 2021, 120.50), (2, 1, 2022, 150.75), (3, 2, 2021, 450.23), (4, 2, 2022, 520.89);",
+    "sql": "SELECT SUM(ts.volume) FROM timber_sales ts INNER JOIN forests f ON ts.forest_id = f.id WHERE ts.year = 2021;"
+  },
+  {
+    "question": "What is the maximum size of a property in the city of Austin?",
+    "context": "CREATE TABLE properties (id INT, property_id INT, city TEXT, size INT); INSERT INTO properties (id, property_id, city, size) VALUES (1, 101, 'Austin', 1200), (2, 102, 'Seattle', 900), (3, 103, 'Austin', 1500);",
+    "sql": "SELECT MAX(size) FROM properties WHERE city = 'Austin';"
+  },
+  {
+    "question": "Summarize the total number of eco-tourists who visited Japan, Thailand, and Indonesia in Q1 and Q2 of 2021",
+    "context": "CREATE TABLE EcoTouristsQ1Q2 (country VARCHAR(255), quarter INT, eco_tourists INT); INSERT INTO EcoTouristsQ1Q2 (country, quarter, eco_tourists) VALUES ('Japan', 1, 1100000), ('Japan', 2, 1300000), ('Thailand', 1, 1500000), ('Thailand', 2, 1700000), ('Indonesia', 1, 1900000), ('Indonesia', 2, 2100000);",
+    "sql": "SELECT country, SUM(eco_tourists) AS total_eco_tourists FROM EcoTouristsQ1Q2 WHERE country IN ('Japan', 'Thailand', 'Indonesia') AND quarter IN (1, 2) GROUP BY country;"
+  },
+  {
+    "question": "List all warehouse management transactions for 'Warehouse3' with their corresponding statuses and dates.",
+    "context": "CREATE TABLE Warehouses (WarehouseID INT, WarehouseName VARCHAR(20)); INSERT INTO Warehouses (WarehouseID, WarehouseName) VALUES (1, 'Warehouse1'), (2, 'Warehouse2'), (3, 'Warehouse3'); CREATE TABLE WarehouseManagementTransactions (TransactionID INT, WarehouseID INT, TransactionStatus VARCHAR(20), TransactionDate DATE); INSERT INTO WarehouseManagementTransactions (TransactionID, WarehouseID, TransactionStatus, TransactionDate) VALUES (1, 3, 'Received', '2022-01-01'), (2, 3, 'Stored', '2022-01-02');",
+    "sql": "SELECT WarehouseManagementTransactions.TransactionID, WarehouseManagementTransactions.TransactionStatus, WarehouseManagementTransactions.TransactionDate FROM Warehouses JOIN WarehouseManagementTransactions ON Warehouses.WarehouseID = WarehouseManagementTransactions.WarehouseID WHERE Warehouses.WarehouseName = 'Warehouse3';"
+  },
+  {
+    "question": "Identify the number of unique garment categories in the 'circular_economy' table.",
+    "context": "CREATE TABLE circular_economy (id INT, garment VARCHAR(20), garment_category VARCHAR(20)); INSERT INTO circular_economy (id, garment, garment_category) VALUES (1, 'recycled_sweater', 'sweaters'), (2, 'upcycled_jeans', 'jeans'), (3, 'refurbished_shoes', 'shoes'), (4, 'vintage_dress', 'dresses');",
+    "sql": "SELECT COUNT(DISTINCT garment_category) FROM circular_economy;"
+  },
+  {
+    "question": "What were the total number of artifacts found in 2020, grouped by site?",
+    "context": "CREATE TABLE excavation_sites (site_id INT, site_name TEXT, year INT, total_artifacts INT); INSERT INTO excavation_sites (site_id, site_name, year, total_artifacts) VALUES (1, 'Site A', 2018, 300), (2, 'Site B', 2019, 550), (3, 'Site C', 2020, 700), (4, 'Site D', 2021, 850);",
+    "sql": "SELECT site_name, SUM(total_artifacts) FROM excavation_sites WHERE year = 2020 GROUP BY site_name;"
+  },
+  {
+    "question": "How many public service delivery requests were received from each age group of citizens in 2022?",
+    "context": "CREATE TABLE Requests (Age_Group TEXT, Year INTEGER, Num_Requests INTEGER); INSERT INTO Requests (Age_Group, Year, Num_Requests) VALUES ('18-30', 2022, 200), ('31-50', 2022, 300), ('51-65', 2022, 250), ('66+', 2022, 150);",
+    "sql": "SELECT Age_Group, SUM(Num_Requests) FROM Requests WHERE Year = 2022 GROUP BY Age_Group;"
+  },
+  {
+    "question": "What is the number of female and non-binary faculty members in each college?",
+    "context": "CREATE TABLE college (college_name TEXT); INSERT INTO college (college_name) VALUES ('College of Science'), ('College of Arts'), ('College of Business'); CREATE TABLE faculty (faculty_id INTEGER, college_name TEXT, gender TEXT); INSERT INTO faculty (faculty_id, college_name, gender) VALUES (1, 'College of Science', 'Male'), (2, 'College of Science', 'Female'), (3, 'College of Arts', 'Non-binary'), (4, 'College of Business', 'Male'), (5, 'College of Science', 'Non-binary');",
+    "sql": "SELECT college_name, gender, COUNT(*) FROM faculty WHERE gender IN ('Female', 'Non-binary') GROUP BY college_name, gender;"
+  },
+  {
+    "question": "What is the total number of vulnerabilities found in the 'Finance' department?",
+    "context": "CREATE TABLE department (id INT, name VARCHAR(255)); INSERT INTO department (id, name) VALUES (1, 'Finance'), (2, 'IT'); CREATE TABLE vulnerabilities (id INT, department_id INT, severity VARCHAR(255)); INSERT INTO vulnerabilities (id, department_id, severity) VALUES (1, 1, 'High'), (2, 1, 'Medium'), (3, 2, 'Low');",
+    "sql": "SELECT COUNT(*) FROM vulnerabilities WHERE department_id = (SELECT id FROM department WHERE name = 'Finance');"
+  },
+  {
+    "question": "List all defense diplomacy events involving 'China' and 'India' between 2005 and 2010.",
+    "context": "CREATE TABLE defense_diplomacy (id INT, country1 VARCHAR(255), country2 VARCHAR(255), year INT, event VARCHAR(255)); INSERT INTO defense_diplomacy (id, country1, country2, year, event) VALUES (1, 'China', 'India', 2005, 'Military Exercise');",
+    "sql": "SELECT * FROM defense_diplomacy WHERE (country1 = 'China' AND country2 = 'India') OR (country1 = 'India' AND country2 = 'China') AND year BETWEEN 2005 AND 2010;"
+  },
+  {
+    "question": "How many timber production sites are there in each country, and what is their total area in hectares, broken down by year of establishment?",
+    "context": "CREATE TABLE timber_production_2 (id INT, country VARCHAR(255), site_name VARCHAR(255), area FLOAT, establishment_year INT); INSERT INTO timber_production_2 (id, country, site_name, area, establishment_year) VALUES (1, 'Canada', 'Site A', 50000.0, 2000), (2, 'Canada', 'Site B', 60000.0, 2001), (3, 'Brazil', 'Site C', 70000.0, 2002), (4, 'Brazil', 'Site D', 80000.0, 2003);",
+    "sql": "SELECT country, establishment_year, COUNT(*), SUM(area) FROM timber_production_2 GROUP BY country, establishment_year;"
+  },
+  {
+    "question": "How many podcast episodes were published in 2019 by creators from underrepresented communities?",
+    "context": "CREATE TABLE podcasts (id INT, title VARCHAR(100), publication_year INT, creator_community VARCHAR(50)); INSERT INTO podcasts (id, title, publication_year, creator_community) VALUES (1, 'Podcast1', 2019, 'Underrepresented Community'), (2, 'Podcast2', 2018, 'Mainstream Community'), (3, 'Podcast3', 2019, 'Mainstream Community');",
+    "sql": "SELECT COUNT(*) FROM podcasts WHERE publication_year = 2019 AND creator_community = 'Underrepresented Community';"
+  },
+  {
+    "question": "Identify the number of IoT devices in each country and the total number of devices.",
+    "context": "CREATE TABLE device_country (device_id INT, country TEXT); INSERT INTO device_country (device_id, country) VALUES (1, 'USA'), (2, 'Canada'), (3, 'Mexico'), (4, 'Brazil'); CREATE TABLE device_info (device_id INT, device_type TEXT); INSERT INTO device_info (device_id, device_type) VALUES (1, 'Soil Sensor'), (2, 'Temperature Sensor'), (3, 'Humidity Sensor'), (4, 'Precision Sprayer');",
+    "sql": "SELECT country, COUNT(*) AS device_count FROM device_country GROUP BY country UNION SELECT 'Total' AS country, COUNT(*) FROM device_country;"
+  },
+  {
+    "question": "Identify the excavation site with the least number of bone fragments.",
+    "context": "CREATE TABLE SiteN (site_id INT, site_name VARCHAR(20), artifact_type VARCHAR(20), quantity INT); INSERT INTO SiteN (site_id, site_name, artifact_type, quantity) VALUES (1, 'SiteN', 'Bone Fragments', 5), (2, 'SiteO', 'Pottery', 20), (3, 'SiteP', 'Bone Fragments', 15);",
+    "sql": "SELECT site_name FROM SiteN WHERE artifact_type = 'Bone Fragments' GROUP BY site_name HAVING SUM(quantity) = (SELECT MIN(quantity) FROM (SELECT SUM(quantity) as quantity FROM SiteN WHERE artifact_type = 'Bone Fragments' GROUP BY site_name) as subquery);"
+  },
+  {
+    "question": "What is the total weight of organic ingredients for a specific product category?",
+    "context": "CREATE TABLE Categories (Category_ID INT PRIMARY KEY, Category_Name TEXT); CREATE TABLE Products (Product_ID INT PRIMARY KEY, Product_Name TEXT, Category_ID INT, Organic BOOLEAN, Weight FLOAT); INSERT INTO Categories (Category_ID, Category_Name) VALUES (1, 'Facial Care'), (2, 'Body Care'), (3, 'Hair Care'); INSERT INTO Products (Product_ID, Product_Name, Category_ID, Organic, Weight) VALUES (1, 'Cleansing Gel', 1, TRUE, 50.0), (2, 'Hydrating Cream', 1, TRUE, 30.0), (3, 'Refreshing Mist', 1, FALSE, 20.0), (4, 'Nourishing Body Lotion', 2, TRUE, 75.0), (5, 'Volumizing Shampoo', 3, FALSE, 50.0), (6, 'Strengthening Conditioner', 3, TRUE, 60.0);",
+    "sql": "SELECT c.Category_Name, SUM(p.Weight) FROM Products p JOIN Categories c ON p.Category_ID = c.Category_ID WHERE p.Organic = TRUE GROUP BY c.Category_ID;"
+  },
+  {
+    "question": "List the approved clinical trials for drug 'DrugX' in 2019?",
+    "context": "CREATE TABLE clinical_trials_data (drug_name VARCHAR(50), approval_year INT, approval_status VARCHAR(10)); INSERT INTO clinical_trials_data (drug_name, approval_year, approval_status) VALUES ('DrugX', 2019, 'Approved'), ('DrugY', 2018, 'Rejected');",
+    "sql": "SELECT drug_name FROM clinical_trials_data WHERE drug_name = 'DrugX' AND approval_year = 2019 AND approval_status = 'Approved';"
+  },
+  {
+    "question": "Which health equity metrics have been collected for patients in the 'rural' region?",
+    "context": "CREATE TABLE HealthEquityMetrics (Patient_ID INT, Metric_Name VARCHAR(50), Metric_Value FLOAT, Region VARCHAR(50)); INSERT INTO HealthEquityMetrics (Patient_ID, Metric_Name, Metric_Value, Region) VALUES (1, 'Income', 30000, 'rural'); INSERT INTO HealthEquityMetrics (Patient_ID, Metric_Name, Metric_Value, Region) VALUES (2, 'Education', 8, 'rural');",
+    "sql": "SELECT Metric_Name, Metric_Value FROM HealthEquityMetrics WHERE Region = 'rural';"
+  },
+  {
+    "question": "Determine the percentage of sales for each product category in each state",
+    "context": "CREATE TABLE sales (sale_id INT, product_id INT, product_category VARCHAR(255), sales FLOAT, state VARCHAR(255)); INSERT INTO sales (sale_id, product_id, product_category, sales, state) VALUES (1, 1, 'Electronics', 100, 'WA'), (2, 2, 'Clothing', 200, 'NY'), (3, 3, 'Electronics', 150, 'CA');",
+    "sql": "SELECT s1.product_category, s1.state, SUM(s1.sales) / (SELECT SUM(s2.sales) FROM sales s2 WHERE s2.state = s1.state) FROM sales s1 GROUP BY s1.product_category, s1.state;"
+  },
+  {
+    "question": "What is the maximum number of fans that attended a single game in the MLB?",
+    "context": "CREATE TABLE attendance (id INT, team VARCHAR(50), location VARCHAR(50), fans INT); INSERT INTO attendance (id, team, location, fans) VALUES (1, 'TeamA', 'Home', 1000), (2, 'TeamA', 'Away', 800), (3, 'TeamB', 'Home', 1200), (4, 'TeamB', 'Away', 1500), (5, 'TeamC', 'Home', 2000), (6, 'TeamC', 'Away', 1800);",
+    "sql": "SELECT MAX(fans) FROM attendance;"
+  },
+  {
+    "question": "What are the names of military aircrafts manufactured in the USA after 2000?",
+    "context": "CREATE TABLE MilitaryAircrafts (ID INT, Name TEXT, ManufacturingDate DATE, Country TEXT); INSERT INTO MilitaryAircrafts (ID, Name, ManufacturingDate, Country) VALUES (1, 'F-35 Lightning II', '2006-01-01', 'USA'), (2, 'F-22 Raptor', '2005-01-01', 'USA');",
+    "sql": "SELECT Name FROM MilitaryAircrafts WHERE ManufacturingDate >= '2000-01-01' AND Country = 'USA';"
+  },
+  {
+    "question": "What is the total revenue generated by restaurants in New York with a seating capacity greater than 100?",
+    "context": "CREATE TABLE restaurants (id INT, name TEXT, location TEXT, seating_capacity INT); INSERT INTO restaurants (id, name, location, seating_capacity) VALUES (1, 'Restaurant A', 'New York', 120), (2, 'Restaurant B', 'New York', 80), (3, 'Restaurant C', 'Texas', 200), (4, 'Restaurant D', 'California', 150); CREATE TABLE orders (id INT, restaurant_id INT, revenue DECIMAL(5,2)); INSERT INTO orders (id, restaurant_id, revenue) VALUES (1, 1, 500.00), (2, 1, 700.00), (3, 2, 600.00), (4, 3, 1200.00), (5, 4, 900.00);",
+    "sql": "SELECT SUM(revenue) FROM restaurants INNER JOIN orders ON restaurants.id = orders.restaurant_id WHERE seating_capacity > 100 AND location = 'New York';"
+  },
+  {
+    "question": "What are the average energy consumption and carbon emissions per tourist for each country?",
+    "context": "CREATE TABLE energy_consumption (country VARCHAR(50), tourists INT, energy_consumption FLOAT); INSERT INTO energy_consumption (country, tourists, energy_consumption) VALUES ('Canada', 10000, 5000000), ('Mexico', 12000, 4500000), ('France', 15000, 4000000); CREATE TABLE carbon_emissions (country VARCHAR(50), tourists INT, emissions FLOAT); INSERT INTO carbon_emissions (country, tourists, emissions) VALUES ('Canada', 10000, 1200000), ('Mexico', 12000, 1100000), ('France', 15000, 900000);",
+    "sql": "SELECT e.country, AVG(e.energy_consumption / t.tourists) AS avg_energy_consumption, AVG(c.emissions / t.tourists) AS avg_carbon_emissions FROM energy_consumption e JOIN carbon_emissions c ON e.country = c.country JOIN (SELECT country, SUM(tourists) AS tourists FROM (SELECT country, tourists FROM energy_consumption UNION ALL SELECT country, tourists FROM carbon_emissions) combined GROUP BY country) t ON e.country = t.country GROUP BY e.country;"
+  },
+  {
+    "question": "Find the number of articles published in 'Africa' and 'Oceania' by 'Global News'?",
+    "context": "CREATE TABLE news_agencies (id INT, name TEXT); INSERT INTO news_agencies VALUES (1, 'Acme News Agency'); INSERT INTO news_agencies VALUES (2, 'Global News');   CREATE TABLE articles (id INT, agency_id INT, title TEXT, location TEXT); INSERT INTO articles VALUES (1, 1, 'Article 1', 'Africa'); INSERT INTO articles VALUES (2, 1, 'Article 2', 'Asia'); INSERT INTO articles VALUES (3, 2, 'Article 3', 'Oceania');",
+    "sql": "SELECT COUNT(articles.id) FROM articles INNER JOIN news_agencies ON articles.agency_id = news_agencies.id WHERE news_agencies.name = 'Global News' AND articles.location IN ('Africa', 'Oceania');"
+  },
+  {
+    "question": "What is the total number of workers employed by unions in the 'manufacturing' sector?",
+    "context": "CREATE TABLE unions (id INT, sector VARCHAR(20)); INSERT INTO unions (id, sector) VALUES (1, 'manufacturing'), (2, 'technology');",
+    "sql": "SELECT COUNT(*) FROM unions WHERE sector = 'manufacturing';"
+  },
+  {
+    "question": "What is the maximum depth ever recorded for a marine species habitat?",
+    "context": "CREATE TABLE species (id INT, name VARCHAR(255), max_habitat_depth FLOAT); INSERT INTO species (id, name, max_habitat_depth) VALUES (1, 'Atlantic Salmon', 100.0), (2, 'Blue Whale', 500.0);",
+    "sql": "SELECT MAX(max_habitat_depth) FROM species;"
+  },
+  {
+    "question": "What is the maximum amount invested by a client in Shariah-compliant funds?",
+    "context": "CREATE TABLE shariah_compliant_funds_investments (investment_id INT, client_id INT, amount_invested INT); INSERT INTO shariah_compliant_funds_investments (investment_id, client_id, amount_invested) VALUES (1, 1, 5000), (2, 2, 7000), (3, 3, 8000); CREATE TABLE clients (client_id INT, client_name TEXT); INSERT INTO clients (client_id, client_name) VALUES (1, 'Ahmed'), (2, 'Fatima'), (3, 'Hamza');",
+    "sql": "SELECT clients.client_name, MAX(shariah_compliant_funds_investments.amount_invested) FROM clients JOIN shariah_compliant_funds_investments ON clients.client_id = shariah_compliant_funds_investments.client_id;"
+  },
+  {
+    "question": "What is the average settlement amount for cases with billable hours greater than 30?",
+    "context": "CREATE TABLE Billing (BillID INT, CaseID INT, Hours INT, BillAmount INT); INSERT INTO Billing (BillID, CaseID, Hours, BillAmount) VALUES (2, 2, 35, 7000);CREATE TABLE Settlements (SettlementID INT, CaseID INT, SettlementAmount INT); INSERT INTO Settlements (SettlementID, CaseID, SettlementAmount) VALUES (2, 2, 12000);",
+    "sql": "SELECT AVG(s.SettlementAmount) FROM Settlements s JOIN Billing b ON s.CaseID = b.CaseID WHERE b.Hours > 30"
+  },
+  {
+    "question": "Identify the top 3 tree species in terms of carbon sequestration in tropical dry forests",
+    "context": "CREATE TABLE forests_carbon_seq (id INT, type VARCHAR(20), species VARCHAR(20), carbon FLOAT); INSERT INTO forests_carbon_seq (id, type, species, carbon) VALUES (1, 'Tropical Dry', 'Oak', 150000), (2, 'Tropical Dry', 'Pine', 180000);",
+    "sql": "SELECT species, SUM(carbon) AS total_carbon FROM forests_carbon_seq WHERE type = 'Tropical Dry' GROUP BY species ORDER BY total_carbon DESC LIMIT 3;"
+  },
+  {
+    "question": "What is the minimum budget (in USD) for smart city projects in the 'SmartCityProjects' table?",
+    "context": "CREATE TABLE SmartCityProjects ( id INT, projectName VARCHAR(50), budget DECIMAL(10,2), startDate DATE ); INSERT INTO SmartCityProjects (id, projectName, budget, startDate) VALUES (1, 'Intelligent Lighting System', 8000000.50, '2021-01-01'), (2, 'Smart Waste Management', 5000000.00, '2021-05-15'), (3, 'Advanced Traffic Management', 12000000.25, '2022-03-20');",
+    "sql": "SELECT MIN(budget) FROM SmartCityProjects;"
+  },
+  {
+    "question": "What is the number of students who received accommodations by graduation year and gender?",
+    "context": "CREATE TABLE Accommodations (StudentID INT, AccommodationType VARCHAR(50), AccommodationDate DATE); INSERT INTO Accommodations (StudentID, AccommodationType, AccommodationDate) VALUES (1, 'Sign Language Interpreter', '2021-01-01'); CREATE TABLE Students (StudentID INT, StudentName VARCHAR(50), GraduationYear INT, Gender VARCHAR(10)); INSERT INTO Students (StudentID, StudentName, GraduationYear, Gender) VALUES (1, 'Jacob Taylor', 2023, 'Male');",
+    "sql": "SELECT GraduationYear, Gender, COUNT(*) as Total FROM Accommodations JOIN Students ON Accommodations.StudentID = Students.StudentID GROUP BY GraduationYear, Gender;"
+  },
+  {
+    "question": "What is the maximum, minimum, and average creativity score for AI-generated artworks in the 'creative_ai' table, grouped by artwork type?",
+    "context": "CREATE TABLE creative_ai (artwork_type VARCHAR(20), creativity_score FLOAT); INSERT INTO creative_ai (artwork_type, creativity_score) VALUES ('painting', 0.85), ('sculpture', 0.91), ('painting', 0.78), ('music', 0.95);",
+    "sql": "SELECT artwork_type, MIN(creativity_score) as min_score, MAX(creativity_score) as max_score, AVG(creativity_score) as avg_score FROM creative_ai GROUP BY artwork_type;"
+  },
+  {
+    "question": "Identify the percentage of IoT devices with firmware version 3.x.x in the 'Asia' region.",
+    "context": "CREATE TABLE IoTDevices (region VARCHAR(255), device_id INT, firmware_version VARCHAR(255)); INSERT INTO IoTDevices (region, device_id, firmware_version) VALUES ('Asia', 1001, '3.4.5'), ('Asia', 1002, '3.5.1'), ('Asia', 1003, '3.4.8'), ('Asia', 1004, '3.6.0'), ('Europe', 1005, '2.3.2'), ('Europe', 1006, '2.5.1');",
+    "sql": "SELECT (COUNT(*) * 100.0 / (SELECT COUNT(*) FROM IoTDevices WHERE region = 'Asia')) AS Percentage FROM IoTDevices WHERE region = 'Asia' AND firmware_version LIKE '3.%';"
+  },
+  {
+    "question": "List the labor productivity metrics for each mine, including the total amount of minerals extracted and the number of employees, and calculate the productivity metric for each mine.",
+    "context": "CREATE TABLE labor_productivity (mine_id INT, amount_extracted INT, num_employees INT); INSERT INTO labor_productivity (mine_id, amount_extracted, num_employees) VALUES (1, 1000, 50), (1, 1200, 60), (2, 800, 40), (2, 900, 45); CREATE TABLE mines (mine_id INT, mine_name TEXT); INSERT INTO mines (mine_id, mine_name) VALUES (1, 'MineA'), (2, 'MineB');",
+    "sql": "SELECT m.mine_name, AVG(lp.amount_extracted / lp.num_employees) AS productivity_metric FROM labor_productivity lp JOIN mines m ON lp.mine_id = m.mine_id GROUP BY m.mine_name;"
+  },
+  {
+    "question": "What is the average salary of workers in the automotive industry in North America by gender?",
+    "context": "CREATE TABLE workers (id INT, name VARCHAR(50), gender VARCHAR(10), industry VARCHAR(50), salary FLOAT); INSERT INTO workers (id, name, gender, industry, salary) VALUES (1, 'John Doe', 'Male', 'Automotive', 50000.0), (2, 'Jane Doe', 'Female', 'Automotive', 55000.0), (3, 'Jim Brown', 'Male', 'Automotive', 48000.0);",
+    "sql": "SELECT gender, AVG(salary) FROM workers WHERE industry = 'Automotive' GROUP BY gender;"
+  },
+  {
+    "question": "What is the maximum water consumption by a single customer in the city of Miami?",
+    "context": "CREATE TABLE miami_customers (customer_id INT, city VARCHAR(20), water_usage FLOAT); INSERT INTO miami_customers (customer_id, city, water_usage) VALUES (1, 'Miami', 5000), (2, 'Miami', 7000), (3, 'Miami', 8000), (4, 'Miami', 9000);",
+    "sql": "SELECT MAX(water_usage) FROM miami_customers;"
+  },
+  {
+    "question": "What is the total budget allocated for accommodations and support programs in the West?",
+    "context": "CREATE TABLE Accommodations (ID INT, Type VARCHAR(50), Cost FLOAT, Region VARCHAR(50)); INSERT INTO Accommodations (ID, Type, Cost, Region) VALUES (1, 'Note-taking Services', 20000.0, 'West'), (2, 'Accessible Furniture', 25000.0, 'West'); CREATE TABLE SupportPrograms (ID INT, Type VARCHAR(50), Cost FLOAT, Region VARCHAR(50)); INSERT INTO SupportPrograms (ID, Type, Cost, Region) VALUES (1, 'Assistive Technology Grant', 30000.0, 'West'), (2, 'Disability Awareness Training', 35000.0, 'West');",
+    "sql": "SELECT SUM(A.Cost) + SUM(S.Cost) FROM Accommodations A, SupportPrograms S WHERE A.Region = 'West' AND S.Region = 'West';"
+  },
+  {
+    "question": "What is the total number of packages shipped from the 'Paris' warehouse to 'Berlin' in February 2021, if available, having a weight greater than 15 kg?",
+    "context": "CREATE TABLE warehouse (id INT, name VARCHAR(20)); CREATE TABLE shipment (id INT, warehouse_id INT, delivery_location VARCHAR(20), shipped_date DATE, weight FLOAT); INSERT INTO warehouse (id, name) VALUES (1, 'Seattle'), (2, 'NY'), (3, 'LA'), (4, 'Paris'); INSERT INTO shipment (id, warehouse_id, delivery_location, shipped_date, weight) VALUES (1, 4, 'Berlin', '2021-02-02', 18.5), (2, 4, 'Berlin', '2021-02-05', 12.2), (3, 2, 'LA', '2021-03-25', 12.2);",
+    "sql": "SELECT COUNT(*) AS total_packages FROM shipment WHERE warehouse_id = 4 AND delivery_location = 'Berlin' AND shipped_date >= '2021-02-01' AND shipped_date < '2021-03-01' AND weight > 15;"
+  },
+  {
+    "question": "What are the total fares collected from each vehicle type, sorted in descending order?",
+    "context": "CREATE TABLE Fares (id INT, vehicle_type VARCHAR(10), fare DECIMAL(5,2)); INSERT INTO Fares (id, vehicle_type, fare) VALUES (1, 'Bus', 2.50), (2, 'Tram', 3.00), (3, 'Train', 5.00);",
+    "sql": "SELECT vehicle_type, SUM(fare) FROM Fares GROUP BY vehicle_type ORDER BY SUM(fare) DESC;"
+  },
+  {
+    "question": "How many dance performances had more than 50 attendees?",
+    "context": "CREATE TABLE dance (id INT, num_attendees INT); INSERT INTO dance (id, num_attendees) VALUES (1, 40), (2, 60), (3, 30), (4, 70), (5, 20);",
+    "sql": "SELECT COUNT(*) FROM dance WHERE num_attendees > 50;"
+  },
+  {
+    "question": "List the mines in the mining_sites table that have the lowest extraction rates, up to a maximum of 3 mines, excluding mines located in 'California'.",
+    "context": "CREATE TABLE mining_sites (id INT, name VARCHAR(50), location VARCHAR(50), extraction_rate DECIMAL(5,2)); INSERT INTO mining_sites (id, name, location, extraction_rate) VALUES (1, 'Gold Mine', 'California', 12.5), (2, 'Silver Mine', 'Nevada', 15.2), (3, 'Copper Mine', 'Arizona', 18.9), (4, 'Iron Mine', 'Minnesota', 21.1);",
+    "sql": "SELECT * FROM (SELECT *, ROW_NUMBER() OVER (ORDER BY extraction_rate ASC) rn FROM mining_sites WHERE location != 'California') t WHERE rn <= 3;"
+  },
+  {
+    "question": "What is the average CO2 emission for the top 3 highest emitting countries since 2015?",
+    "context": "CREATE TABLE emissions (country VARCHAR(50), year INT, co2_emission INT); INSERT INTO emissions (country, year, co2_emission) VALUES ('USA', 2015, 5373978000); INSERT INTO emissions (country, year, co2_emission) VALUES ('China', 2015, 10498600000); INSERT INTO emissions (country, year, co2_emission) VALUES ('India', 2015, 2633830000); INSERT INTO emissions (country, year, co2_emission) VALUES ('USA', 2016, 5518004000); INSERT INTO emissions (country, year, co2_emission) VALUES ('China', 2016, 10813000000); INSERT INTO emissions (country, year, co2_emission) VALUES ('India', 2016, 2799280000);",
+    "sql": "SELECT AVG(co2_emission) as avg_emission FROM (SELECT country, year, co2_emission, ROW_NUMBER() OVER (ORDER BY co2_emission DESC) as rn FROM emissions WHERE year >= 2015) t WHERE rn <= 3 GROUP BY country;"
+  },
+  {
+    "question": "List all rural infrastructure projects in Nepal and their respective start dates.",
+    "context": "CREATE TABLE rural_infrastructure_projects (id INT, project_name VARCHAR(50), country VARCHAR(50), start_date DATE); INSERT INTO rural_infrastructure_projects (id, project_name, country, start_date) VALUES (1, 'Rajiv Gandhi Rural Electrification Program', 'India', '2010-04-01'), (2, 'BharatNet Rural Broadband Initiative', 'India', '2015-07-26'), (3, 'Rural Access Program', 'Nepal', '2007-01-01');",
+    "sql": "SELECT project_name, start_date FROM rural_infrastructure_projects WHERE country = 'Nepal';"
+  },
+  {
+    "question": "List the top 3 contributing countries to climate change based on emissions data, excluding the US",
+    "context": "CREATE TABLE emissions (id INT PRIMARY KEY, country VARCHAR(50), emissions INT);          INSERT INTO emissions (id, country, emissions) VALUES (1, 'China', 10000), (2, 'US', 8000), (3, 'India', 6000), (4, 'Russia', 5000);",
+    "sql": "SELECT country, emissions FROM emissions WHERE country NOT IN ('US') ORDER BY emissions DESC LIMIT 3;"
+  },
+  {
+    "question": "What is the total number of hours volunteered per week, and how many volunteers volunteered during each week?",
+    "context": "CREATE TABLE volunteer_hours (id INT, volunteer_id INT, hours DECIMAL, week INT); INSERT INTO volunteer_hours (id, volunteer_id, hours, week) VALUES (1, 1, 5.0, 1), (2, 2, 10.0, 1), (3, 3, 7.5, 1), (4, 1, 4.0, 2), (5, 3, 8.0, 2);",
+    "sql": "SELECT SUM(hours), COUNT(DISTINCT volunteer_id) FROM volunteer_hours GROUP BY week;"
+  },
+  {
+    "question": "List all materials used in the manufacturing sector in Brazil and South Africa.",
+    "context": "CREATE TABLE material_data (material_name VARCHAR(50), country VARCHAR(50), industry VARCHAR(50)); INSERT INTO material_data (material_name, country, industry) VALUES ('Steel', 'Brazil', 'Manufacturing'), ('Aluminum', 'Brazil', 'Manufacturing'), ('Plastic', 'Brazil', 'Manufacturing'), ('Glass', 'Brazil', 'Manufacturing'), ('Titanium', 'South Africa', 'Manufacturing'), ('Steel', 'South Africa', 'Manufacturing'), ('Aluminum', 'South Africa', 'Manufacturing');",
+    "sql": "SELECT DISTINCT material_name FROM material_data WHERE country IN ('Brazil', 'South Africa') AND industry = 'Manufacturing';"
+  },
+  {
+    "question": "List all the ports in the 'ports' table that have a crane capacity greater than 150 tons.",
+    "context": "CREATE TABLE ports (port_id INT, port_name VARCHAR(50), crane_capacity INT); INSERT INTO ports (port_id, port_name, crane_capacity) VALUES (1, 'Port of Long Beach', 200), (2, 'Port of Los Angeles', 120), (3, 'Port of Oakland', 175);",
+    "sql": "SELECT port_name FROM ports WHERE crane_capacity > 150;"
+  },
+  {
+    "question": "What is the total waste generated for vegan and non-vegan items?",
+    "context": "CREATE TABLE items (item_name VARCHAR(50), item_type VARCHAR(10)); INSERT INTO items (item_name, item_type) VALUES ('Bruschetta', 'non-vegan'), ('Veggie Burger', 'vegan'); CREATE TABLE location_waste (location_name VARCHAR(50), waste_amount NUMERIC(10, 2)); INSERT INTO location_waste (location_name, waste_amount) VALUES ('San Francisco', 1000.00), ('New York', 1500.00), ('Los Angeles', 500.00);",
+    "sql": "SELECT item_type, SUM(waste_amount) AS total_waste FROM items JOIN location_waste ON '1' = '1' GROUP BY item_type;"
+  },
+  {
+    "question": "Who is the oldest donor from each city?",
+    "context": "CREATE TABLE donors_2 (id INT PRIMARY KEY, name VARCHAR(50), age INT, city VARCHAR(50), state VARCHAR(50)); INSERT INTO donors_2 (id, name, age, city, state) VALUES (1, 'John Doe', 35, 'New York', 'NY'), (2, 'Jane Smith', 40, 'Buffalo', 'NY'), (3, 'Mike Johnson', 50, 'Boston', 'MA');",
+    "sql": "SELECT city, MAX(age) as oldest_donor_age FROM donors_2 GROUP BY city;"
+  }
+]

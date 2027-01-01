@@ -1,0 +1,10 @@
+.venv/
+.venv-1/
+__pycache__/
+.DS_Store
+.env
+adapters/
+adapters_trial/
+data/
+mistakes.json
+play.py
