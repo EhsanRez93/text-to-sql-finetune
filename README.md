@@ -27,6 +27,10 @@ Training fixed 62 questions and broke 13. Both models got 130 wrong.
 - **Change one thing at a time.** My first baseline ran in Ollama and my trained model in MLX, so I tested the original in MLX too.
 - **100 questions are not enough.** The original model got 52% on 100 questions and 61.6% on 500.
 - **Exact matching is too strict.** Some correct answers only had different columns, so I added the fair score.
+I also tested it with 12 questions about a small sample shop (`shop_exam.py`):
+
+- At first, the model guessed customer numbers it had not seen. A short hint in the prompt stopped this.
+- It now gets 9 of 12 right. It still fails on "never ordered" questions, so the app warns when a result is empty.
 
 ## Known limits
 
